@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termina tu Preparatoria · Examen en Línea</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: #f5f7fc; color: #1a2b3e; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* Colores institucionales (Morena) */
+        :root {
+            --primary: #8B1A1A;      /* Rojo vino */
+            --primary-dark: #5C0E0E;
+            --secondary: #1A2E4A;    /* Azul profundo */
+            --gold: #D4A017;         /* Dorado SEP */
+            --gold-light: #E8C84A;
+            --bg-light: #FFF8F0;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary) 100%);
+            padding: 16px 0 14px;
+            border-bottom: 4px solid var(--gold);
+        }
+        .header .container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .header-logo img {
+            height: 80px;
+            width: auto;
+            filter: drop-shadow(0 0 10px rgba(212, 160, 23, 0.3));
+        }
+        .header-logo .titulo {
+            color: #f5e7b0;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+        .header-logo .titulo small {
+            display: block;
+            font-weight: 300;
+            font-size: 0.8rem;
+            color: rgba(255, 215, 0, 0.7);
+            letter-spacing: 3px;
+        }
+        .header-contacto {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .header-contacto a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 8px 18px;
+            border-radius: 40px;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+        .header-contacto a:hover {
+            background: rgba(212, 160, 23, 0.2);
+            transform: scale(1.02);
+        }
+        .header-contacto a i { color: var(--gold); font-size: 1.1rem; }
+
+        /* HERO con imagen grande */
+        .hero {
+            background: linear-gradient(145deg, #f5f0e8 0%, #e8e0d5 100%);
+            padding: 50px 0 40px;
+            border-bottom: 1px solid #dce5ef;
+        }
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .hero-text h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+        }
+        .hero-text h1 span { color: var(--gold); }
+        .hero-text .tagline {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 12px;
+        }
+        .hero-text .tagline i { color: var(--gold); }
+        .hero-text p {
+            font-size: 1.05rem;
+            color: #2d4a6a;
+            max-width: 500px;
+        }
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 34px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: var(--primary-dark);
+            box-shadow: 0 8px 24px rgba(212, 160, 23, 0.35);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px rgba(212, 160, 23, 0.45);
+        }
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 8px 24px rgba(26, 46, 74, 0.2);
+        }
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px rgba(26, 46, 74, 0.3);
+        }
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+        }
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px rgba(37, 211, 102, 0.4);
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 28px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            background: white;
+            padding: 8px;
+        }
+
+        /* SLOGAN */
+        .slogan-section {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary) 100%);
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 3px solid var(--gold);
+        }
+        .slogan-section h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #f5e7b0;
+            letter-spacing: 2px;
+        }
+        .slogan-section h2 i { color: var(--gold); margin: 0 10px; }
+
+        /* BENEFICIOS */
+        .beneficios {
+            padding: 60px 0;
+            background: white;
+        }
+        .beneficios h2, .testimonios h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 40px;
+        }
+        .beneficios h2 span, .testimonios h2 span { color: var(--gold); }
+        .beneficios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+        .beneficio-card {
+            background: var(--bg-light);
+            border-radius: 24px;
+            padding: 30px 22px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid #f0e8dd;
+        }
+        .beneficio-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.04);
+            border-color: var(--gold);
+        }
+        .beneficio-card i {
+            font-size: 2.8rem;
+            color: var(--gold);
+            margin-bottom: 14px;
+        }
+        .beneficio-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+        }
+        .beneficio-card p { font-size: 0.95rem; color: #3d5a78; }
+
+        /* TESTIMONIOS */
+        .testimonios {
+            padding: 60px 0;
+            background: var(--bg-light);
+        }
+        .testimonios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+        .testimonio-card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px 24px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0e8dd;
+            transition: 0.3s;
+        }
+        .testimonio-card:hover {
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+        }
+        .testimonio-card .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #e8dccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 12px;
+        }
+        .testimonio-card .nombre {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+        }
+        .testimonio-card .detalle {
+            font-size: 0.85rem;
+            color: #5a7a9a;
+            margin-bottom: 10px;
+        }
+        .testimonio-card .texto {
+            font-size: 0.95rem;
+            color: #1f3144;
+            font-style: italic;
+            line-height: 1.5;
+        }
+        .testimonio-card .estrellas {
+            color: var(--gold);
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        /* INFO + WHATSAPP */
+        .info-cta {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary) 100%);
+            padding: 50px 0;
+            text-align: center;
+            border-top: 3px solid var(--gold);
+        }
+        .info-cta h3 {
+            color: #f5e7b0;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .info-cta p {
+            color: rgba(255, 255, 240, 0.7);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        .info-cta .contactos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+        }
+        .info-cta .contactos a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 12px 28px;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .info-cta .contactos a:hover {
+            background: rgba(212, 160, 23, 0.15);
+            border-color: rgba(212, 160, 23, 0.2);
+            transform: scale(1.02);
+        }
+        .info-cta .contactos a i { color: var(--gold); font-size: 1.4rem; }
+
+        /* SEP LOGO */
+        .sep-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 8px 20px;
+            border-radius: 40px;
+            margin-top: 16px;
+        }
+        .sep-badge img {
+            height: 36px;
+            width: auto;
+        }
+        .sep-badge span {
+            color: rgba(255, 255, 240, 0.8);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            background: var(--primary-dark);
+            padding: 20px 0;
+            text-align: center;
+            color: rgba(255, 255, 240, 0.4);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(212, 160, 23, 0.1);
+        }
+
+        @media (max-width: 900px) {
+            .hero .container { grid-template-columns: 1fr; text-align: center; }
+            .hero-text p { max-width: 100%; }
+            .hero-cta { justify-content: center; }
+            .hero-text h1 { font-size: 2.2rem; }
+            .slogan-section h2 { font-size: 2rem; }
+            .header .container { flex-direction: column; align-items: center; text-align: center; }
+            .header-contacto { justify-content: center; }
+        }
+        @media (max-width: 600px) {
+            .hero-text h1 { font-size: 1.8rem; }
+            .slogan-section h2 { font-size: 1.6rem; }
+            .btn { padding: 12px 24px; font-size: 0.9rem; }
+            .header-logo img { height: 60px; }
+            .header-logo .titulo { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER con imagen grande integrada -->
+    <header class="header">
+        <div class="container">
+            <div class="header-logo">
+                <!-- Imagen grande del escudo (SVG con diseño mejorado) -->
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23D4A017;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%238B1A1A;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='300' height='300' rx='50' fill='%238B1A1A'/%3E%3Cpath d='M150 30 L250 80 L250 190 L150 240 L50 190 L50 80 Z' fill='url(%23g)' opacity='0.95'/%3E%3Cpath d='M150 70 L215 105 L215 165 L150 200 L85 165 L85 105 Z' fill='%238B1A1A'/%3E%3Ccircle cx='150' cy='135' r='40' fill='%23D4A017'/%3E%3Cpath d='M115 175 L185 175 L178 210 L122 210 Z' fill='%23D4A017'/%3E%3Ctext x='150' y='280' font-family='Arial' font-size='36' fill='%23D4A017' text-anchor='middle' font-weight='bold'%3ENM%3C/text%3E%3C/svg%3E"
+                     alt="Escudo Instituto Nuevo México">
+                <div class="titulo">
+                    INSTITUTO DE ESTUDIOS SUPERIORES
+                    <small>NUEVO MÉXICO · EDUCACIÓN PARA EL FUTURO</small>
+                </div>
+            </div>
+            <div class="header-contacto">
+                <a href="https://wa.me/5219519231764" target="_blank"><i class="fab fa-whatsapp"></i> 951 923 1764</a>
+                <a href="mailto:soportetecnico.pcfacil@gmail.com"><i class="fas fa-envelope"></i> soportetecnico.pcfacil@gmail.com</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-text">
+                <div class="tagline"><i class="fas fa-graduation-cap"></i> ¡TERMINA TU PREPARATORIA CON UN SOLO EXAMEN EN LÍNEA!</div>
+                <h1>Obtén tu <span>certificado de estudios</span> <br>fácil y rápido</h1>
+                <p><strong>ESTUDIA A TU RITMO Y DESDE CASA</strong> · Validez oficial SEP · Sin límite de edad</p>
+                <div class="hero-cta">
+                    <a href="#info" class="btn btn-primary"><i class="fas fa-arrow-right"></i> Quiero mi certificado</a>
+                    <a href="https://wa.me/5219519231764" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                    <a href="#testimonios" class="btn btn-secondary"><i class="fas fa-users"></i> Testimonios</a>
+                </div>
+                <p style="margin-top:20px; font-size:0.9rem; color:#4a6a8a;"><i class="fas fa-check-circle" style="color:#1a7a4a;"></i> Más de 5,000 personas ya lo lograron</p>
+            </div>
+            <div class="hero-image">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 360'%3E%3Crect width='500' height='360' fill='%23f5f0e8' rx='30'/%3E%3Crect x='40' y='30' width='420' height='240' rx='20' fill='%23ffffff'/%3E%3Ctext x='250' y='100' font-family='Arial' font-size='36' fill='%238B1A1A' text-anchor='middle' font-weight='bold'%3E%F0%9F%8E%93 CERTIFICADO%3C/text%3E%3Ctext x='250' y='150' font-family='Arial' font-size='26' fill='%231A2E4A' text-anchor='middle'%3EPREPARATORIA%3C/text%3E%3Ctext x='250' y='190' font-family='Arial' font-size='18' fill='%234a607a' text-anchor='middle'%3EVALIDEZ OFICIAL SEP%3C/text%3E%3Crect x='90' y='210' width='320' height='45' rx='22' fill='%23D4A017'/%3E%3Ctext x='250' y='240' font-family='Arial' font-size='18' fill='%238B1A1A' text-anchor='middle' font-weight='bold'%3E%F0%9F%93%96 EDUCACIÓN PARA EL FUTURO%3C/text%3E%3C/svg%3E"
+                     alt="Certificado de preparatoria">
+            </div>
+        </div>
+    </section>
+
+    <!-- SLOGAN -->
+    <section class="slogan-section">
+        <div class="container">
+            <h2><i class="fas fa-star"></i> OBTÉN TU CERTIFICADO DE ESTUDIOS <i class="fas fa-star"></i></h2>
+        </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section class="beneficios">
+        <div class="container">
+            <h2>Beneficios de <span>terminar tu preparatoria</span></h2>
+            <div class="beneficios-grid">
+                <div class="beneficio-card">
+                    <i class="fas fa-briefcase"></i>
+                    <h4>Mejores oportunidades laborales</h4>
+                    <p>Accede a empleos con mejor remuneración y estabilidad.</p>
+                </div>
+                <div class="beneficio-card">
+                    <i class="fas fa-university"></i>
+                    <h4>Continúa tus estudios</h4>
+                    <p>Puerta de entrada a universidades, carreras técnicas y más.</p>
+                </div>
+                <div class="beneficio-card">
+                    <i class="fas fa-home"></i>
+                    <h4>Estudia desde casa</h4>
+                    <p>Sin horarios fijos, a tu propio ritmo y con apoyo en línea.</p>
+                </div>
+                <div class="beneficio-card">
+                    <i class="fas fa-check-circle"></i>
+                    <h4>Validez oficial SEP</h4>
+                    <p>Certificado con reconocimiento SEP, válido en todo México.</p>
+                </div>
+                <div class="beneficio-card">
+                    <i class="fas fa-clock"></i>
+                    <h4>Un solo examen</h4>
+                    <p>Presenta tu examen en línea cuando estés listo, sin presión.</p>
+                </div>
+                <div class="beneficio-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h4>Guía de estudios incluida</h4>
+                    <p>Prepárate con material completo y simuladores de examen.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS (6 testimonios) -->
+    <section class="testimonios" id="testimonios">
+        <div class="container">
+            <h2>Lo que dicen <span>nuestros egresados</span></h2>
+            <div class="testimonios-grid">
+                <div class="testimonio-card">
+                    <div class="avatar"><i class="fas fa-user-circle"></i></div>
+                    <div class="estrellas"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <div class="nombre">Laura M.</div>
+                    <div class="detalle">Oaxaca · 2025</div>
+                    <div class="texto">"Gracias al examen en línea pude obtener mi certificado de preparatoria a los 32 años. Ahora estoy estudiando una carrera técnica."</div>
+                </div>
+                <div class="testimonio-card">
+                    <div class="avatar"><i class="fas fa-user-circle"></i></div>
+                    <div class="estrellas"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <div class="nombre">Jorge R.</div>
+                    <div class="detalle">CDMX · 2024</div>
+                    <div class="texto">"Trabajo todo el día y no podía ir a la escuela. Este sistema me permitió estudiar en mis tiempos libres y presentar el examen sin estrés."</div>
+                </div>
+                <div class="testimonio-card">
+                    <div class="avatar"><i class="fas fa-user-circle"></i></div>
+                    <div class="estrellas"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <div class="nombre">Patricia G.</div>
+                    <div class="detalle">Veracruz · 2025</div>
+                    <div class="texto">"La guía de estudios es muy clara y el examen en línea es súper práctico. Obtuve mi certificado en menos de un mes."</div>
+                </div>
+                <div class="testimonio-card">
+                    <div class="avatar"><i class="fas fa-user-circle"></i></div>
+                    <div class="estrellas"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <div class="nombre">Ricardo V.</div>
+                    <div class="detalle">Puebla · 2025</div>
+                    <div class="texto">"A los 45 años logré mi certificado. Ahora puedo optar por un mejor puesto en mi trabajo. ¡Excelente sistema!"</div>
+                </div>
+                <div class="testimonio-card">
+                    <div class="avatar"><i class="fas fa-user-circle"></i></div>
+                    <div class="estrellas"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <div class="nombre">Sofía L.</div>
+                    <div class="detalle">Chiapas · 2024</div>
+                    <div class="texto">"Soy mamá de dos hijos y no tenía tiempo para estudiar. El examen en línea fue la solución perfecta para mi certificado."</div>
+                </div>
+                <div class="testimonio-card">
+                    <div class="avatar"><i class="fas fa-user-circle"></i></div>
+                    <div class="estrellas"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <div class="nombre">Miguel A.</div>
+                    <div class="detalle">Guadalajara · 2025</div>
+                    <div class="texto">"La validez oficial SEP me dio la tranquilidad que necesitaba. Recomiendo ampliamente este programa a todos."</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFO + WHATSAPP con SEP -->
+    <section class="info-cta" id="info">
+        <div class="container">
+            <h3><i class="fas fa-phone-alt" style="color:#D4A017;"></i> ¿Listo para tu certificado?</h3>
+            <p>Contáctanos por WhatsApp o correo, te enviaremos la guía de estudios y toda la información para que puedas presentar tu examen en línea.</p>
+            <div class="contactos">
+                <a href="https://wa.me/5219519231764" target="_blank"><i class="fab fa-whatsapp"></i> 951 923 1764</a>
+                <a href="mailto:soportetecnico.pcfacil@gmail.com"><i class="fas fa-envelope"></i> soportetecnico.pcfacil@gmail.com</a>
+            </div>
+            <!-- SEP LOGO actual -->
+            <div class="sep-badge">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60'%3E%3Crect width='200' height='60' rx='10' fill='%23D4A017'/%3E%3Ctext x='20' y='38' font-family='Arial' font-size='22' fill='%238B1A1A' font-weight='bold'%3ESEP%3C/text%3E%3Ctext x='70' y='38' font-family='Arial' font-size='14' fill='%231A2E4A'%3EVALIDEZ OFICIAL%3C/text%3E%3C/svg%3E"
+                     alt="SEP Validez Oficial">
+                <span>Certificado con validez oficial SEP</span>
+            </div>
+            <p style="margin-top:20px; color:rgba(255,255,240,0.5); font-size:0.85rem;"><i class="fas fa-clock"></i> Atención de lunes a viernes · Respuesta en menos de 24 horas</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Instituto de Estudios Superiores Nuevo México · Educación para el Futuro</p>
+            <p style="margin-top:4px; font-size:0.75rem;">Certificado con validez oficial SEP · Examen en línea para mayores de 18 años</p>
+        </div>
+    </footer>
+</body>
+</html>
